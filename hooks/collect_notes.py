@@ -112,7 +112,70 @@ def on_files(files: Files, config) -> Files:
             elif ext in ASSET_EXTS:
                 if not files.get_file_from_path(rel):
                     files.append(File.generated(config, rel, abs_src_path=str(abs_path)))
+
+    _add_folder_indexes(files, config)
     return files
+
+
+def _note_title(src_uri: str) -> str:
+    """Title for a listing: front matter `title`, else first `# heading`, else filename."""
+    real = _edit_paths.get(src_uri, src_uri)
+    name = real.rsplit("/", 1)[-1]
+    if not real.lower().endswith(".md"):
+        return name  # code file: show "solution.py"
+    try:
+        text = (REPO_ROOT / real).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return name[:-3]
+    lines = text.splitlines()
+    if lines and lines[0].strip() == "---":
+        for line in lines[1:]:
+            if line.strip() == "---":
+                break
+            if line.startswith("title:"):
+                return line.split(":", 1)[1].strip().strip("\"'") or name[:-3]
+    for line in lines:
+        if line.startswith("# "):
+            return line[2:].strip()
+    return name[:-3]
+
+
+def _pretty(folder: str) -> str:
+    return folder.replace("_", " ").replace("-", " ").strip()
+
+
+def _add_folder_indexes(files: Files, config) -> None:
+    """Give every folder without a readme.md a generated page listing its contents."""
+    pages = [f.src_uri for f in files.documentation_pages() if f.src_uri in _edit_paths]
+    folders: set[str] = set()
+    for uri in pages:
+        parts = uri.split("/")[:-1]
+        for i in range(1, len(parts) + 1):
+            folders.add("/".join(parts[:i]))
+
+    for folder in sorted(folders):
+        index_uri = f"{folder}/index.md"
+        if files.get_file_from_path(index_uri):
+            continue
+        depth = folder.count("/") + 1
+        subfolders = sorted(
+            f for f in folders if f.startswith(folder + "/") and f.count("/") == depth
+        )
+        notes = sorted(
+            u for u in pages
+            if u.rsplit("/", 1)[0] == folder and not u.endswith("/index.md")
+        )
+        lines = [f"# {_pretty(folder.rsplit('/', 1)[-1])}", ""]
+        if subfolders:
+            lines += ["## Topics", ""]
+            lines += [f"- [{_pretty(s.rsplit('/', 1)[-1])}]({s.rsplit('/', 1)[-1]}/index.md)" for s in subfolders]
+            lines.append("")
+        if notes:
+            lines += ["## Notes", ""]
+            lines += [f"- [{_note_title(u)}](<{u.rsplit('/', 1)[-1]}>)" for u in notes]
+            lines.append("")
+        lines.append("*This page is generated. Add a `readme.md` to this folder to write your own.*")
+        files.append(File.generated(config, index_uri, content="\n".join(lines) + "\n"))
 
 
 def on_page_markdown(markdown, page, config, files):
