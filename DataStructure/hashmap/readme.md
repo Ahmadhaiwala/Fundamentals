@@ -50,8 +50,12 @@ Examples: Subarray Sum Equals K, Contiguous Array. Key insight: A previous prefi
 
 Clue: A contiguous substring/subarray with frequency or distinct-element constraints.
 
-```
-while len(count) > limit:    count[nums[left]] -= 1    if count[nums[left]] == 0:        del count[nums[left]]    left += 1
+```python
+while len(count) > limit:
+    count[nums[left]] -= 1
+    if count[nums[left]] == 0:
+        del count[nums[left]]
+    left += 1
 ```
 
 Examples: Longest Substring Without Repeating Characters, Fruit Into Baskets. Key insight: The map tracks the current window's state.
