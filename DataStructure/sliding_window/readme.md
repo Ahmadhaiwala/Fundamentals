@@ -10,13 +10,22 @@ Clue: Find the maximum, minimum, sum, or average of every subarray/substring of 
 
 Examples: Maximum Average Subarray I, Find All Anagrams in a String.
 
-```
-left = 0window = 0ans = 0for right in range(len(nums)):    window += nums[right]    if right - left + 1 > k:        window -= nums[left]        left += 1    if right - left + 1 == k:        ans = max(ans, window)
+```python
+left = 0
+window = 0
+ans = 0
+for right in range(len(nums)):
+    window += nums[right]
+    if right - left + 1 > k:
+        window -= nums[left]
+        left += 1
+    if right - left + 1 == k:
+        ans = max(ans, window)
 ```
 
 Core idea: Add the incoming element, remove the outgoing element, and process the window when its size reaches `k`.
 
-Time: \\(O(n)\\)
+Time: `O(n)`
 
 ## 2. Variable Window — Longest Valid Subarray
 
@@ -26,8 +35,15 @@ Clue: Find the longest contiguous subarray satisfying a condition.
 
 Examples: Longest Substring Without Repeating Characters, Max Consecutive Ones III, Fruit Into Baskets.
 
-```
-left = 0ans = 0for right in range(len(nums)):    # Add nums[right] to window    while not valid():        # Remove nums[left] from window        left += 1    ans = max(ans, right - left + 1)
+```python
+left = 0
+ans = 0
+for right in range(len(nums)):
+    # Add nums[right] to window
+    while not valid():
+        # Remove nums[left] from window
+        left += 1
+    ans = max(ans, right - left + 1)
 ```
 
 Core idea: Expand the right pointer, shrink from the left until the window becomes valid, then update the maximum length.
@@ -36,7 +52,7 @@ Remember this template:
 
 Expand → Shrink until valid → Update answer
 
-Time: Usually \\(O(n)\\), provided each element enters and leaves the window at most once.
+Time: Usually `O(n)`, provided each element enters and leaves the window at most once.
 
 ## 3. Variable Window — Shortest Valid Subarray
 
@@ -44,8 +60,15 @@ Clue: Find the minimum-length contiguous subarray satisfying a condition.
 
 Examples: Minimum Size Subarray Sum, Minimum Window Substring.
 
-```
-left = 0ans = float("inf")for right in range(len(nums)):    # Add nums[right]    while valid():        ans = min(ans, right - left + 1)        # Remove nums[left]        left += 1
+```python
+left = 0
+ans = float("inf")
+for right in range(len(nums)):
+    # Add nums[right]
+    while valid():
+        ans = min(ans, right - left + 1)
+        # Remove nums[left]
+        left += 1
 ```
 
 Core idea: Shrink the window while it remains valid to find the shortest possible answer.
@@ -63,8 +86,18 @@ Clue: The problem involves character counts, distinct elements, duplicates, or r
 
 Examples: Longest Substring Without Repeating Characters, Longest Substring with At Most K Distinct Characters, Permutation in String.
 
-```
-count = {}left = 0ans = 0for right in range(len(s)):    count[s[right]] = count.get(s[right], 0) + 1    while len(count) > k:        count[s[left]] -= 1        if count[s[left]] == 0:            del count[s[left]]        left += 1    ans = max(ans, right - left + 1)
+```python
+count = {}
+left = 0
+ans = 0
+for right in range(len(s)):
+    count[s[right]] = count.get(s[right], 0) + 1
+    while len(count) > k:
+        count[s[left]] -= 1
+        if count[s[left]] == 0:
+            del count[s[left]]
+        left += 1
+    ans = max(ans, right - left + 1)
 ```
 
 Core idea: Maintain a frequency map describing the current window.
@@ -85,8 +118,22 @@ The key mathematical trick is:
 
 For example, the number of subarrays with exactly 3 distinct integers equals the number with at most 3 distinct integers minus the number with at most 2.
 
-```
-def at_most_k(nums, k):    left = 0    count = {}    ans = 0    for right in range(len(nums)):        x = nums[right]        count[x] = count.get(x, 0) + 1        while len(count) > k:            y = nums[left]            count[y] -= 1            if count[y] == 0:                del count[y]            left += 1        ans += right - left + 1    return ans
+```python
+def at_most_k(nums, k):
+    left = 0
+    count = {}
+    ans = 0
+    for right in range(len(nums)):
+        x = nums[right]
+        count[x] = count.get(x, 0) + 1
+        while len(count) > k:
+            y = nums[left]
+            count[y] -= 1
+            if count[y] == 0:
+                del count[y]
+            left += 1
+        ans += right - left + 1
+    return ans
 ```
 
 Then:
@@ -103,8 +150,26 @@ Clue: Find the smallest substring containing all required characters with the ne
 
 Example: Minimum Window Substring.
 
-```
-need = {}for c in t:    need[c] = need.get(c, 0) + 1left = 0have = 0required = len(need)window = {}best = float("inf")for right, c in enumerate(s):    window[c] = window.get(c, 0) + 1    if c in need and window[c] == need[c]:        have += 1    while have == required:        best = min(best, right - left + 1)        x = s[left]        if x in need and window[x] == need[x]:            have -= 1        window[x] -= 1        left += 1
+```python
+need = {}
+for c in t:
+    need[c] = need.get(c, 0) + 1
+left = 0
+have = 0
+required = len(need)
+window = {}
+best = float("inf")
+for right, c in enumerate(s):
+    window[c] = window.get(c, 0) + 1
+    if c in need and window[c] == need[c]:
+        have += 1
+    while have == required:
+        best = min(best, right - left + 1)
+        x = s[left]
+        if x in need and window[x] == need[x]:
+            have -= 1
+        window[x] -= 1
+        left += 1
 ```
 
 Core idea: Track how many distinct required characters currently meet their target frequency. Once all are satisfied, shrink the window to minimize its size.
@@ -119,8 +184,18 @@ Examples: Longest Repeating Character Replacement, Maximize the Confusion of an 
 
 For character replacement:
 
-```
-count = {}left = 0max_freq = 0ans = 0for right, c in enumerate(s):    count[c] = count.get(c, 0) + 1    max_freq = max(max_freq, count[c])    while (right - left + 1) - max_freq > k:        count[s[left]] -= 1        left += 1    ans = max(ans, right - left + 1)
+```python
+count = {}
+left = 0
+max_freq = 0
+ans = 0
+for right, c in enumerate(s):
+    count[c] = count.get(c, 0) + 1
+    max_freq = max(max_freq, count[c])
+    while (right - left + 1) - max_freq > k:
+        count[s[left]] -= 1
+        left += 1
+    ans = max(ans, right - left + 1)
 ```
 
 The validity condition is:
@@ -139,8 +214,21 @@ Examples: Find All Anagrams in a String, Permutation in String.
 
 For fixed-length anagram matching:
 
-```
-from collections import Counterneed = Counter(p)window = Counter()left = 0ans = []for right, c in enumerate(s):    window[c] += 1    if right - left + 1 > len(p):        window[s[left]] -= 1        if window[s[left]] == 0:            del window[s[left]]        left += 1    if right - left + 1 == len(p) and window == need:        ans.append(left)
+```python
+from collections import Counter
+need = Counter(p)
+window = Counter()
+left = 0
+ans = []
+for right, c in enumerate(s):
+    window[c] += 1
+    if right - left + 1 > len(p):
+        window[s[left]] -= 1
+        if window[s[left]] == 0:
+            del window[s[left]]
+        left += 1
+    if right - left + 1 == len(p) and window == need:
+        ans.append(left)
 ```
 
 Core idea: Keep the window the same size as the target and compare the frequency distributions.

@@ -1,0 +1,484 @@
+# Pages CMS config — https://pagescms.org
+# Open https://app.pagescms.org, sign in with GitHub, pick this repo.
+# Each top-level folder is a collection; "New entry" creates a note in the
+# folder you are looking at. Delete a note from its "..." menu.
+# The site (mkdocs.yml) picks up new notes automatically on the next push.
+
+content:
+  - name: datastructure
+    label: Data Structures & Algorithms
+    type: collection
+    path: DataStructure
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: dbms
+    label: DBMS
+    type: collection
+    path: dbms
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: schema_design
+    label: Schema Design
+    type: collection
+    path: schema_design
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: networking
+    label: Networking
+    type: collection
+    path: networking
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: git
+    label: Git
+    type: collection
+    path: git-fundamentals
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: llm
+    label: LLM from Scratch
+    type: collection
+    path: llm-scratch
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: deep_learning
+    label: Deep Learning
+    type: collection
+    path: Deep_Learning
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: frontend
+    label: Frontend
+    type: collection
+    path: frontend
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: salesforce
+    label: Salesforce
+    type: collection
+    path: salesforce
+    subfolders: true
+    filename: "{title}.md"
+    view:
+      fields: [title, difficulty, tags]
+      primary: title
+      search: [title, tags]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [easy, medium, hard]
+      - name: link
+        label: Problem / source link
+        type: string
+      - name: body
+        label: Note
+        type: code
+        options:
+          format: markdown
+        default: |
+          ## Problem / Idea
+
+          ## Pattern / Clue
+
+          ## Approach
+
+          ## Code
+
+          ```python
+
+          ```
+
+          ## Complexity
+          - Time:
+          - Space:
+
+          ## Mistakes I made
+
+  - name: roadmap
+    label: Roadmap
+    type: file
+    path: roadmap.md
+    fields:
+      - name: body
+        type: code
+        options:
+          format: markdown
+  - name: sub_roadmap
+    label: Sub-roadmap
+    type: file
+    path: sub_roadmap.md
+    fields:
+      - name: body
+        type: code
+        options:
+          format: markdown
